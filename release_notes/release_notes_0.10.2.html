@@ -1,0 +1,368 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Release Notes 0.10.2 - The Graphersal Documentation</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../playground-links.css">
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Graphersal Documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/graphersal/graphersal" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/graphersal/graphersal/edit/main/book/src/release_notes/release_notes_0.10.2.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="release-0102"><a class="header" href="#release-0102">Release 0.10.2</a></h1>
+<p>A patch release of the 0.10 line about paths. TinkerPop's <code>shortestPath()</code> step is now an
+ordinary step of any traversal, with every option of TinkerPop 3.8: a bidirectional search
+between known endpoints, a breadth-first search otherwise and Dijkstra's with edge weights
+(<a href="https://github.com/graphersal/graphersal/issues/41">#41</a>). GQL gains the path searches of ISO
+GQL (<code>ANY SHORTEST</code>, <code>ALL SHORTEST</code>, <code>SHORTEST k</code>, <code>SHORTEST k GROUP</code>, <code>ANY k</code>) and the
+Neo4j-style <code>shortestPath()</code> / <code>allShortestPaths()</code> on the same search core
+(<a href="https://github.com/graphersal/graphersal/issues/41">#41</a>). On a graph of 1 million vertices and
+10 million edges a shortest path between vertices 5 to 6 hops apart took 2.4 s with the
+<code>repeat()</code> idiom and now takes under a millisecond. A GQL pattern of fixed-length hops runs as
+one step, so a 4-hop path count runs about as fast as Gremlin's <code>out()</code> chain instead of 12
+times slower (<a href="https://github.com/graphersal/graphersal/issues/38">#38</a>), and a root scan with an
+<code>element_id()</code> equality is a point lookup.</p>
+<p>It changes no format: stores, snapshots, journals and backups of 0.10.1 are read and written
+exactly as before. The API changes are additive: <code>cargo semver-checks</code> against 0.10.1 reports no
+break of <code>graphersal</code>, <code>graphersal-session</code>, <code>graphersal-serve</code>, <code>graphersal-mcp</code> and
+<code>graphersal-storage-tests</code>.</p>
+<h2 id="upgrading-from-0101"><a class="header" href="#upgrading-from-0101">Upgrading from 0.10.1</a></h2>
+<p>A drop-in replacement: no format change, no upgrade step, no code change needed to build against
+0.10.2. Results of existing queries do not change. One name is taken:</p>
+<ul>
+<li><strong><code>ShortestPath</code> is a token of the DSL.</strong> Like <code>Pop</code> or <code>Direction</code>, the name is a global of
+the script scope, so a script parameter named <code>ShortestPath</code> is refused ("reserved by the
+script scope"), and so is saving a query with a parameter of that name; rename it.</li>
+</ul>
+<h2 id="shortest-paths"><a class="header" href="#shortest-paths">Shortest paths</a></h2>
+<ul>
+<li>
+<p><strong>The <code>shortest_path()</code> step</strong> (<a href="https://github.com/graphersal/graphersal/issues/41">#41</a>).
+<code>shortest_path()</code> / <code>shortestPath()</code> finds, for each incoming vertex, every shortest path to
+each target, ties included. Its options are TinkerPop's, set with <code>with()</code> right after it:
+<code>ShortestPath.target</code> (a traversal that selects the targets), <code>ShortestPath.edges</code> (a
+<code>Direction</code> or an edge traversal), <code>ShortestPath.distance</code> (an edge property or traversal
+giving each edge's length), <code>ShortestPath.maxDistance</code> and <code>ShortestPath.includeEdges</code>; the
+string keys <code>"~tinkerpop.shortestPath.*"</code> work too. In Rust: <code>shortest_path()</code> and
+<code>with_shortest_path(ShortestPath::Target, ..)</code>.</p>
+<pre><code class="language-rhai graph=modern">g.v(1).shortest_path().with(ShortestPath.target, __.has("name", "peter"))   // [v[1], v[3], v[6]]
+</code></pre>
+<p>Unweighted, with a known set of up to 16 targets over plain edges, it searches from both ends
+and stops at the level where the two meet; otherwise it runs a breadth-first search, and
+Dijkstra's with a distance. The target set is resolved once per batch, so ids, labels and
+indexes apply. The search ticks the deadline and cancellation per vertex and checks the memory
+budget. <code>.profile()</code> shows the search: <code>[search: bidirectional bfs, targets: 1, visited: 6]</code>
+(<a href="../traversal/steps/shortest_path.html">shortest_path</a>).</p>
+</li>
+<li>
+<p><strong>Two deviations from TinkerPop</strong>, both on
+<a href="../for_developers/tinkerpop_deviations.html">TinkerPop Deviations</a>. TinkerPop runs the step
+only on a GraphComputer, which turns every vertex the traversal stopped at into one source;
+here the step runs per traverser and keeps its bulk (<code>both().dedup().shortest_path()</code> gives
+TinkerPop's result). A negative distance fails the query, where TinkerPop searches the simple
+paths exhaustively; its <code>help()</code> shows how to shift the weights or leave such edges out. As in
+TinkerPop, an edge without a distance counts 0 and a distance that is not a number fails
+(<a href="../traversal/steps/shortest_path.html#deviations-from-tinkerpop">Deviations from TinkerPop</a>).</p>
+</li>
+<li>
+<p><strong>GQL shortest path search</strong> (<a href="https://github.com/graphersal/graphersal/issues/41">#41</a>). A
+search prefix before a pattern of one edge, quantified (<code>+</code>, <code>*</code>, <code>{m,n}</code>, <code>*..30</code>) or of
+fixed length (one hop), selects per pair of endpoints among the trails the pattern matches:
+<code>ANY SHORTEST</code> and the Neo4j-style <code>shortestPath(..)</code> one shortest trail, <code>ALL SHORTEST</code> and
+<code>allShortestPaths(..)</code> every shortest trail, <code>SHORTEST k</code> the <code>k</code> shortest trails of any
+length, <code>SHORTEST k GROUP</code> every trail whose length is among the <code>k</code> smallest, <code>ANY k</code> <code>k</code>
+trails (the shortest ones). <code>RETURN p</code>, <code>length(p)</code>, <code>nodes(p)</code>, <code>relationships(p)</code> and the
+edge variable read the selected path. The search counts hops (for weights use the
+<code>shortest_path()</code> step); the quantifier's bounds apply before the selection; with a lower bound
+of 1 or more a start equal to the target finds the shortest cycle in the ISO forms and no row
+in the Neo4j-style functions. What is not supported yet (other pattern shapes, another edge
+pattern in the same <code>MATCH</code>, a <code>WHERE</code> on the path variable, the <code>WALK</code>/<code>SIMPLE</code>/<code>ACYCLIC</code>
+modes) is refused with <code>0A000</code> naming the supported form
+(<a href="../gql/subset.html#shortest-path-search">syntax</a>,
+<a href="../gql/semantics.html#shortest-path-search">semantics</a>,
+<a href="../gql/plans.html#shortest-path-search">plans</a>).</p>
+<pre><code class="language-rhai graph=modern">g.gql("MATCH (a {name: 'marko'}), (b {name: 'ripple'}), p = ANY SHORTEST (a)-[:knows|created]-&gt;+(b) RETURN [x IN nodes(p) | x.name] AS names, length(p) AS hops").to_list()
+// #{"hops": 2, "names": ["marko", "josh", "ripple"]}
+</code></pre>
+<p>The search is one internal step, <code>gql:shortest</code>, on the core of <code>shortest_path()</code>: from both
+ends when the far node is bound before it (an earlier <code>MATCH</code>, an equality on an id or a
+property), a breadth-first search otherwise, and a best-first enumeration of the trails by
+length for <code>SHORTEST k</code>, <code>GROUP</code> counts above 1, lower bounds of 2 or more and cycles.</p>
+</li>
+<li>
+<p><strong>The loop limit names the search.</strong> When a GQL quantifier reaches <code>repeat.max_loops</code>, the
+error's help now suggests a path search (<code>ANY SHORTEST</code>) with a runnable example, besides an
+upper bound for the quantifier.</p>
+</li>
+</ul>
+<p>Measured on 1 000 000 vertices and 10 000 000 edges (degree 10), between pairs of vertices 5 to 6
+hops apart, release build, in-process Rust, medians: the <code>shortest_path()</code> step 0.351 ms against
+1 607.7 ms for the same search written with <code>repeat()</code>, its first, cold
+call 93.6 ms. In a second run on the same graph and pairs: the step 0.303 ms, <code>ANY SHORTEST</code>
+0.110 ms, <code>shortestPath()</code> 0.104 ms, <code>ALL SHORTEST</code> 0.098 ms (GQL is faster than the step, which
+resolves its target traversal per batch).</p>
+<h2 id="fixed-length-paths-in-one-step"><a class="header" href="#fixed-length-paths-in-one-step">Fixed-length paths in one step</a></h2>
+<ul>
+<li><strong>A run of hops is one step</strong> (<a href="https://github.com/graphersal/graphersal/issues/38">#38</a>). A
+GQL pattern of two or more single hops whose nodes between them are neither read nor filtered,
+and whose edges are read only by the trail checks
+(<code>MATCH (p {id: $id})-[:KNOWS]-&gt;()-[:KNOWS]-&gt;()-[:KNOWS]-&gt;(f) RETURN count(*)</code>, triangles,
+co-author shapes), is lowered to one internal step, <code>gql:chain(..)</code>. It walks the hops depth
+first with the edges on a stack and compares each edge only with the earlier edges it can
+repeat, so the trail rule stays exact (a 2-cycle or a self-loop can repeat an edge in any
+chain), but no traverser is built or labelled per intermediate node. A pattern that closes a
+cycle back to its first node is closed inside the step (<code>cycle</code>). Results are unchanged;
+<code>.profile()</code> shows <code>gql:chain(out("KNOWS"), ..)</code>
+(<a href="../gql/plans.html#merge-points">Trail checks and merging</a>).</li>
+<li><strong>A point lookup by <code>element_id()</code>.</strong> <code>MATCH (a) WHERE element_id(a) = $x</code> (or a string
+constant) on a root scan reads the one vertex (<code>v("x")</code>) instead of scanning every vertex; an
+id that does not exist gives no row, and a value that is not a string keeps the scan
+(<a href="../gql/plans.html#index-use">Index use</a>).</li>
+</ul>
+<p>Measured on 20 000 vertices and 200 000 edges, release build, time per query of GQL against the
+same walk in Gremlin steps: 3-hop count 7.6 times the Gremlin time before, now 1.27; 4-hop 11.9,
+now 1.07 (also with the middle nodes named but unused: 11.4, now 0.98); triangle 3.25, now 0.48
+(faster than Gremlin's <code>as()</code>/<code>where()</code> walk); 2-hop 3.1, now 1.86 (here a fixed cost of about
+7 µs per GQL call remains: 0.016 against 0.0085 ms).</p>
+<h2 id="measured-end-to-end"><a class="header" href="#measured-end-to-end">Measured end to end</a></h2>
+<p>A network server built on the engine, in Docker Desktop's Linux VM on one machine (4 CPUs,
+12 GB), 1 000 000 vertices with 10 000 000 edges; the same server on the engine of 0.10.1 and of
+this release; the right column is the in-process Rust benchmark on this release (GQL / Gremlin
+steps):</p>
+<div class="table-wrapper"><table><thead><tr><th>Scenario</th><th style="text-align: right">0.10.1</th><th style="text-align: right">0.10.2</th><th style="text-align: right">in-process 0.10.2</th></tr></thead><tbody>
+<tr><td>4-hop path count</td><td style="text-align: right">6.58 ms</td><td style="text-align: right">1.38 ms</td><td style="text-align: right">0.84 / 0.43 ms</td></tr>
+<tr><td>shortest path, <code>repeat()</code> idiom</td><td style="text-align: right">2.44 s</td><td style="text-align: right">2.63 s</td><td style="text-align: right">2.45 s</td></tr>
+<tr><td>shortest path, <code>shortest_path()</code> step</td><td style="text-align: right">–</td><td style="text-align: right">0.78 ms</td><td style="text-align: right">0.51 ms</td></tr>
+<tr><td>shortest path, GQL <code>ANY SHORTEST</code></td><td style="text-align: right">–</td><td style="text-align: right">0.61 ms</td><td style="text-align: right">0.22 ms</td></tr>
+<tr><td>shortest path, GQL <code>shortestPath((a)-[*..30]-&gt;(b))</code></td><td style="text-align: right">–</td><td style="text-align: right">0.57 ms</td><td style="text-align: right">0.24 ms</td></tr>
+</tbody></table>
+</div>
+<p>The <code>repeat()</code> idiom is unchanged; the shortest path rows of this release are the new step and
+searches on the same pairs. The regression benchmark (<code>cargo bench -p graphersal --bench graph</code>,
+Divan, 120 cases, 0.10.1 against this release's code) has a geometric mean of the time ratios of
+0.997; the two cases above 1.05, run again in 6 alternating rounds, were noise.</p>
+<h2 id="tinkerpop-and-gql-conformance"><a class="header" href="#tinkerpop-and-gql-conformance">TinkerPop and GQL conformance</a></h2>
+<p>The vendored Apache TinkerPop 3.8.2 suite: <strong>1645 of 1689</strong> in-scope scenarios pass (was 1631 of
+1675): the 14 scenarios of <code>ShortestPath.feature</code> run on the new step (TinkerPop tags them
+<code>@GraphComputerOnly</code>) and pass; wrong behaviour of supported steps stays 0
+(<a href="../for_developers/tinkerpop_compliance.html">TinkerPop Compliance</a>). The openCypher TCK results
+of GQL are unchanged (<a href="../gql/tck_compliance.html">TCK Compliance</a>).</p>
+<h2 id="added"><a class="header" href="#added">Added</a></h2>
+<ul>
+<li><code>shortest_path()</code> / <code>shortestPath()</code> and the <code>ShortestPath</code> token (<code>Target</code>, <code>Edges</code>,
+<code>Distance</code>, <code>MaxDistance</code>, <code>IncludeEdges</code>) in the DSL and in Rust (<code>shortest_path()</code>,
+<code>with_shortest_path</code>), with <code>ValueError::ShortestPathDistance</code> for a negative or non-numeric
+distance (<a href="https://github.com/graphersal/graphersal/issues/41">#41</a>).</li>
+<li>GQL <code>ANY SHORTEST</code>, <code>ALL SHORTEST</code>, <code>SHORTEST k</code>, <code>SHORTEST k GROUP(S)</code>, <code>ANY [k]</code> and the
+Neo4j-style <code>shortestPath()</code> / <code>allShortestPaths()</code>
+(<a href="https://github.com/graphersal/graphersal/issues/41">#41</a>).</li>
+</ul>
+<h2 id="changed"><a class="header" href="#changed">Changed</a></h2>
+<ul>
+<li>GQL fixed-length hop runs as <code>gql:chain(..)</code>
+(<a href="https://github.com/graphersal/graphersal/issues/38">#38</a>), <code>element_id()</code> point lookups and
+the loop limit's help (above).</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../release_notes/release_notes_0.11.0.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../release_notes/release_notes_0.10.1.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../release_notes/release_notes_0.11.0.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../release_notes/release_notes_0.10.1.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../dsl-highlight.js"></script>
+        <script src="../playground-links.js"></script>
+
+
+    </div>
+    </body>
+</html>
